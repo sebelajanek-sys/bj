@@ -1,0 +1,235 @@
+/* ═══════════════════════════════════════════════════
+   ROYAL BLACKJACK — main.css
+   Téma: Art Deco Luxury Casino
+   ═══════════════════════════════════════════════════ */
+
+/* ── Custom Properties ─────────────────────────── */
+:root {
+  --gold:        #c9a84c;
+  --gold-light:  #e8c96e;
+  --gold-dark:   #8b6914;
+  --felt:        #1a4a2e;
+  --felt-dark:   #0f2e1a;
+  --felt-light:  #2a6040;
+  --black:       #080c0a;
+  --off-white:   #f5f0e8;
+  --cream:       #ede0c4;
+  --red-card:    #c0392b;
+  --radius:      8px;
+  --shadow-gold: 0 0 20px rgba(201,168,76,0.35);
+  --font-title:  'Cinzel', serif;
+  --font-display:'Playfair Display', serif;
+  --font-body:   'Cormorant Garamond', serif;
+  --transition:  0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Reset & Base ──────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--off-white);
+  user-select: none;
+}
+
+.hidden { display: none !important; }
+
+/* ── Screens ───────────────────────────────────── */
+.screen {
+  position: fixed; inset: 0;
+  display: none; flex-direction: column;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+.screen.active  { display: flex; opacity: 0; animation: fadeInScreen 0.6s forwards; }
+.screen.leaving { animation: fadeOutScreen 0.4s forwards; }
+
+@keyframes fadeInScreen  { to { opacity: 1; } }
+@keyframes fadeOutScreen { to { opacity: 0; } }
+
+/* ═══════════════════════════
+   LOBBY
+   ═══════════════════════════ */
+#lobby-screen {
+  align-items: center;
+  justify-content: center;
+  background: var(--black);
+}
+
+.lobby-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(26,74,46,0.55) 0%, transparent 70%),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 30px,
+      rgba(201,168,76,0.025) 30px,
+      rgba(201,168,76,0.025) 31px
+    );
+}
+
+.lobby-content {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 32px; width: min(520px, 92vw);
+}
+
+/* Logo */
+.logo-wrap { text-align: center; }
+.logo-img   { max-width: 220px; margin-bottom: 8px; }
+.logo-text  { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+
+.logo-royal {
+  font-family: var(--font-title);
+  font-size: clamp(11px, 2vw, 13px);
+  letter-spacing: 0.6em;
+  color: var(--gold);
+}
+.logo-blackjack {
+  font-family: var(--font-title);
+  font-size: clamp(36px, 8vw, 56px);
+  font-weight: 700;
+  color: var(--off-white);
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 40px rgba(201,168,76,0.4);
+}
+.logo-sub {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+/* Lobby card */
+.lobby-card {
+  width: 100%;
+  background: rgba(15,25,18,0.85);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 12px;
+  padding: 36px 40px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7), inset 0 1px 0 rgba(201,168,76,0.15);
+  display: flex; flex-direction: column; gap: 20px;
+  backdrop-filter: blur(12px);
+}
+
+.lobby-title {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 400; font-style: italic;
+  color: var(--gold-light);
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.input-group { display: flex; flex-direction: column; gap: 8px; }
+.input-group label {
+  font-family: var(--font-title);
+  font-size: 10px; letter-spacing: 0.2em;
+  color: var(--gold); opacity: 0.8;
+}
+.input-group input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: var(--radius);
+  color: var(--off-white);
+  font-family: var(--font-body);
+  font-size: 18px;
+  padding: 14px 18px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.input-group input::placeholder { color: rgba(245,240,232,0.3); }
+.input-group input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+}
+
+.lobby-error {
+  color: #e74c3c; font-size: 13px; text-align: center;
+  font-family: var(--font-body);
+}
+
+/* ── Buttons ───────────────────────────────────── */
+.btn-primary {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+  border: none; border-radius: var(--radius);
+  color: var(--black);
+  font-family: var(--font-title);
+  font-size: 14px; letter-spacing: 0.25em;
+  padding: 16px 32px;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(201,168,76,0.5);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-shine {
+  position: absolute; top: 0; left: -60%;
+  width: 40%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+.btn-primary:hover .btn-shine { left: 130%; }
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.4);
+  border-radius: var(--radius);
+  color: var(--gold);
+  font-family: var(--font-title);
+  font-size: 11px; letter-spacing: 0.2em;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.btn-secondary:hover {
+  background: rgba(201,168,76,0.1);
+  border-color: var(--gold);
+}
+
+/* Lobby players panel */
+.lobby-players-panel {
+  width: 100%;
+  background: rgba(15,25,18,0.6);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 10px;
+  padding: 20px 28px;
+}
+.lobby-players-panel h3 {
+  font-family: var(--font-title);
+  font-size: 11px; letter-spacing: 0.2em; color: var(--gold);
+  margin-bottom: 14px;
+}
+#lobby-players-list {
+  list-style: none; display: flex; flex-direction: column; gap: 8px;
+}
+#lobby-players-list li {
+  font-family: var(--font-body); font-size: 16px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+  color: var(--off-white);
+}
+.seat-empty { color: rgba(245,240,232,0.2) !important; font-style: italic; }
+.seat-taken { color: var(--gold-light) !important; }
+.seat-mine  { color: var(--gold) !important; font-weight: 600; }
+
+.lobby-status {
+  margin-top: 14px;
+  font-family: var(--font-title); font-size: 10px; letter-spacing: 0.15em;
+  color: var(--gold); opacity: 0.7;
+  text-align: center;
+}
+
+/* ── Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 2px; }

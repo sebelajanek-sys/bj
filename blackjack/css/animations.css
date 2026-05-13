@@ -1,0 +1,142 @@
+/* ═══════════════════════════════════════════════════
+   ROYAL BLACKJACK — animations.css
+   Karty, výsledky, UI efekty
+   ═══════════════════════════════════════════════════ */
+
+/* ── Card deal animation ─────────────────────────── */
+@keyframes dealCard {
+  0%   { opacity: 0; transform: translateY(-60px) scale(0.7) rotate(-8deg); }
+  60%  { transform: translateY(4px) scale(1.05) rotate(1deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+.card.deal-anim {
+  animation: dealCard 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ── Card flip (back → face) ─────────────────────── */
+@keyframes cardFlipOut {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(90deg); }
+}
+@keyframes cardFlipIn {
+  0%   { transform: rotateY(-90deg); }
+  100% { transform: rotateY(0deg); }
+}
+.card.flipping-out { animation: cardFlipOut 0.18s ease-in forwards; }
+.card.flipping-in  { animation: cardFlipIn  0.18s ease-out forwards; }
+
+/* ── Chip toss animation ─────────────────────────── */
+@keyframes chipToss {
+  0%   { transform: translateY(-30px) scale(0.5); opacity: 0; }
+  70%  { transform: translateY(4px) scale(1.1); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.chip-on-table {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.2);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-title); font-size: 7px; color: white;
+  animation: chipToss 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.chip-on-table.c5   { background: radial-gradient(circle, #3498db, #1a5276); }
+.chip-on-table.c10  { background: radial-gradient(circle, #e67e22, #784212); }
+.chip-on-table.c25  { background: radial-gradient(circle, #27ae60, #145a32); }
+.chip-on-table.c50  { background: radial-gradient(circle, #8e44ad, #4a235a); }
+.chip-on-table.c100 { background: radial-gradient(circle, #c0392b, #641e16); }
+
+/* ── Win / Lose / Push result burst ─────────────── */
+@keyframes resultPop {
+  0%   { transform: scale(0.3) translateY(10px); opacity: 0; }
+  60%  { transform: scale(1.1) translateY(-4px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+.result-badge {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: var(--font-title);
+  font-size: 14px; letter-spacing: 0.2em;
+  text-align: center;
+  pointer-events: none;
+  animation: resultPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.result-badge.win      { background: rgba(39,174,96,0.9); color: white; box-shadow: 0 4px 20px rgba(39,174,96,0.5); }
+.result-badge.lose     { background: rgba(192,57,43,0.9); color: white; box-shadow: 0 4px 20px rgba(192,57,43,0.5); }
+.result-badge.push     { background: rgba(201,168,76,0.9); color: black; box-shadow: 0 4px 20px rgba(201,168,76,0.5); }
+.result-badge.blackjack { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: black; box-shadow: 0 4px 20px rgba(201,168,76,0.7); }
+
+@keyframes fadeOutBadge { to { opacity: 0; transform: translate(-50%, -70%) scale(0.8); } }
+.result-badge.fade-out { animation: fadeOutBadge 0.5s 2.5s forwards; }
+
+/* ── Blackjack sparkle ───────────────────────────── */
+@keyframes sparkle {
+  0%,100% { opacity: 0; transform: scale(0); }
+  50%      { opacity: 1; transform: scale(1); }
+}
+.sparkle-particle {
+  position: absolute; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--gold);
+  animation: sparkle 0.8s ease-out forwards;
+  pointer-events: none;
+}
+
+/* ── Glow pulse on active seat ───────────────────── */
+@keyframes seatGlow {
+  0%,100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); }
+  50%      { box-shadow: 0 0 24px 6px rgba(201,168,76,0.25); }
+}
+.player-seat.active-turn { animation: seatGlow 1.2s ease-in-out infinite; }
+
+/* ── Balance change flash ────────────────────────── */
+@keyframes balanceUp   { 0%,100%{ color: var(--gold); } 50%{ color: #2ecc71; } }
+@keyframes balanceDown { 0%,100%{ color: var(--gold); } 50%{ color: #e74c3c; } }
+.balance-up   { animation: balanceUp   0.5s; }
+.balance-down { animation: balanceDown 0.5s; }
+
+/* ── Timer bar (for timed phases) ────────────────── */
+.timer-bar {
+  position: absolute; bottom: 0; left: 0;
+  height: 2px; background: var(--gold);
+  transform-origin: left;
+  transition: transform linear;
+}
+.timer-bar.running {
+  animation: timerShrink linear forwards;
+}
+@keyframes timerShrink {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* ── Phase transition banner ─────────────────────── */
+@keyframes bannerSlide {
+  0%   { opacity: 0; transform: translateY(-20px); }
+  15%  { opacity: 1; transform: translateY(0); }
+  75%  { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+.phase-banner {
+  position: fixed; top: 60px; left: 50%; transform: translateX(-50%);
+  background: rgba(8,12,10,0.95);
+  border: 1px solid rgba(201,168,76,0.4);
+  border-radius: 30px;
+  padding: 10px 32px;
+  font-family: var(--font-title); font-size: 13px; letter-spacing: 0.3em;
+  color: var(--gold);
+  z-index: 100;
+  animation: bannerSlide 3s forwards;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ── Shuffle animation for deck ──────────────────── */
+@keyframes deckShuffle {
+  0%   { transform: translateX(0) rotate(0); }
+  25%  { transform: translateX(-4px) rotate(-3deg); }
+  75%  { transform: translateX(4px) rotate(3deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
+.deck-shuffling { animation: deckShuffle 0.12s ease-in-out 6; }
